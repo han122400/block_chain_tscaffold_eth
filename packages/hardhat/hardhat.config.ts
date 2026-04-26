@@ -58,7 +58,9 @@ const config: HardhatUserConfig = {
       accounts: [deployerPrivateKey],
     },
     sepolia: {
-      url: `https://eth-sepolia.g.alchemy.com/v2/${providerApiKey}`,
+      url: process.env.ALCHEMY_API_KEY
+        ? `https://eth-sepolia.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+        : "https://ethereum-sepolia-rpc.publicnode.com",
       accounts: [deployerPrivateKey],
     },
     arbitrum: {

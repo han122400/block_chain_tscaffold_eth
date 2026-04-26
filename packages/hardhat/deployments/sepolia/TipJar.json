@@ -1,0 +1,658 @@
+{
+  "address": "0xb14A1f8879aBB54667556e9C6f470a7A50D80055",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "EntryFeeRequired",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "IncorrectEntryFee",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InsufficientContractLiquidity",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidPrice",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoActivePosition",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "OnlyOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PositionAlreadyOpen",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TransferFailed",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        }
+      ],
+      "name": "EntryFeePaid",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "pnl",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "isProfit",
+          "type": "bool"
+        }
+      ],
+      "name": "PositionClosed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "margin",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "price",
+          "type": "uint256"
+        }
+      ],
+      "name": "PositionOpened",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "ENTRY_FEE",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_currentPrice",
+          "type": "uint256"
+        }
+      ],
+      "name": "closePosition",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "depositInitialLiquidity",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getContractBalance",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "limit",
+          "type": "uint256"
+        }
+      ],
+      "name": "getHistory",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "margin",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "entryPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "exitPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "leverage",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "isLong",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "pnl",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "isProfit",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TipJar.TradeRecord[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "hasPaidEntryFee",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "history",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "margin",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "entryPrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "exitPrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "leverage",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isLong",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "pnl",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isProfit",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_user",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_currentPrice",
+          "type": "uint256"
+        }
+      ],
+      "name": "liquidatePosition",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_price",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_leverage",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "_isLong",
+          "type": "bool"
+        }
+      ],
+      "name": "openPosition",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "payEntryFee",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "userPositions",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "margin",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "entryPrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "leverage",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isLong",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isOpen",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "withdrawTips",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "stateMutability": "payable",
+      "type": "receive"
+    }
+  ],
+  "transactionHash": "0x5d3c6b2b9ae6c11feb5d9337392c55b3b29829f757dc5823b1a3342f4cfa1d99",
+  "receipt": {
+    "to": null,
+    "from": "0x761211e63dd875cd1613d8784833BB160e92377E",
+    "contractAddress": "0xb14A1f8879aBB54667556e9C6f470a7A50D80055",
+    "transactionIndex": 134,
+    "gasUsed": "1055833",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x557abd97956fbb9f8df2543ffc98b1cb6e967a6cb2acd420a08d081aef8a5042",
+    "transactionHash": "0x5d3c6b2b9ae6c11feb5d9337392c55b3b29829f757dc5823b1a3342f4cfa1d99",
+    "logs": [],
+    "blockNumber": 10736781,
+    "cumulativeGasUsed": "29743669",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "e1e11b00955cb567deee53a91e11c65f",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"EntryFeeRequired\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"IncorrectEntryFee\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InsufficientContractLiquidity\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidPrice\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NoActivePosition\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"OnlyOwner\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PositionAlreadyOpen\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransferFailed\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"}],\"name\":\"EntryFeePaid\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"pnl\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"isProfit\",\"type\":\"bool\"}],\"name\":\"PositionClosed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"margin\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"price\",\"type\":\"uint256\"}],\"name\":\"PositionOpened\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"ENTRY_FEE\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_currentPrice\",\"type\":\"uint256\"}],\"name\":\"closePosition\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"depositInitialLiquidity\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getContractBalance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"limit\",\"type\":\"uint256\"}],\"name\":\"getHistory\",\"outputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"margin\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"entryPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"exitPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"leverage\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isLong\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"pnl\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isProfit\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"internalType\":\"struct TipJar.TradeRecord[]\",\"name\":\"\",\"type\":\"tuple[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"hasPaidEntryFee\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"history\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"margin\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"entryPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"exitPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"leverage\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isLong\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"pnl\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isProfit\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_user\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_currentPrice\",\"type\":\"uint256\"}],\"name\":\"liquidatePosition\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_price\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_leverage\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"_isLong\",\"type\":\"bool\"}],\"name\":\"openPosition\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"payEntryFee\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"userPositions\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"margin\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"entryPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"leverage\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isLong\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isOpen\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"withdrawTips\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"stateMutability\":\"payable\",\"type\":\"receive\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/TipJar.sol\":\"TipJar\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/TipJar.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\r\\npragma solidity ^0.8.19;\\r\\n\\r\\ncontract TipJar {\\r\\n    address public owner;\\r\\n    \\r\\n    struct Position {\\r\\n        uint256 margin;      // \\uce5c\\uad6c\\uac00 \\ud310\\ub3c8\\uc73c\\ub85c \\uac74 ETH\\r\\n        uint256 entryPrice;  // \\uc2dc\\uc791 \\uc2dc\\uc810\\uc758 \\uc2dc\\uc138 (\\uc608: 3500)\\r\\n        uint256 leverage;    // \\uc0ac\\uc6a9\\uc790\\uac00 \\uc120\\ud0dd\\ud55c \\ubc30\\uc728 (1 ~ 100)\\r\\n        bool isLong;         // Long(\\uc0c1\\uc2b9)\\uc774\\uba74 true, Short(\\ud558\\ub77d)\\uc774\\uba74 false\\r\\n        uint256 timestamp;\\r\\n        bool isOpen;\\r\\n    }\\r\\n\\r\\n    struct TradeRecord {\\r\\n        address user;\\r\\n        uint256 margin;\\r\\n        uint256 entryPrice;\\r\\n        uint256 exitPrice;\\r\\n        uint256 leverage;    // \\ud45c\\uc2dc\\uc5d0 \\ud65c\\uc6a9\\ub420 \\ubc30\\uc728\\r\\n        bool isLong;         // \\ub871/\\uc20f \\ud3ec\\uc9c0\\uc158 \\ud0c0\\uc785 \\uae30\\ub85d\\r\\n        uint256 pnl;         // Profit and Loss (\\uc218\\uc775 \\ub610\\ub294 \\uc190\\uc2e4\\uc561)\\r\\n        bool isProfit;\\r\\n        uint256 timestamp;\\r\\n    }\\r\\n\\r\\n    mapping(address => Position) public userPositions;\\r\\n    mapping(address => bool) public hasPaidEntryFee; // \\uc785\\uc7a5\\ub8cc \\uc9c0\\ubd88 \\uba85\\ubd80 \\ucd94\\uac00\\r\\n    uint256 public constant ENTRY_FEE = 0.01 ether;\\r\\n    TradeRecord[] public history;\\r\\n\\r\\n    error OnlyOwner();\\r\\n    error PositionAlreadyOpen();\\r\\n    error NoActivePosition();\\r\\n    error InsufficientContractLiquidity();\\r\\n    error TransferFailed();\\r\\n    error InvalidPrice();\\r\\n    error IncorrectEntryFee();\\r\\n    error EntryFeeRequired();\\r\\n\\r\\n    event PositionOpened(address indexed user, uint256 margin, uint256 price);\\r\\n    event PositionClosed(address indexed user, uint256 pnl, bool isProfit);\\r\\n    event EntryFeePaid(address indexed user);\\r\\n\\r\\n    modifier onlyOwner() {\\r\\n        if (msg.sender != owner) revert OnlyOwner();\\r\\n        _;\\r\\n    }\\r\\n\\r\\n    constructor() {\\r\\n        owner = msg.sender;\\r\\n    }\\r\\n\\r\\n    // [\\uc124\\ub9bd\\uc790 \\uc804\\uc6a9] \\uc720\\ub3d9\\uc131 \\uacf5\\uae09 (\\uce5c\\uad6c\\ub4e4 \\uc218\\uc775\\uae08 \\uc9c0\\uae09\\uc6a9)\\r\\n    function depositInitialLiquidity() external payable {}\\r\\n\\r\\n    // \\uc785\\uc7a5\\ub8cc \\uc9c0\\ubd88 \\ud568\\uc218\\r\\n    function payEntryFee() external payable {\\r\\n        if (msg.value != ENTRY_FEE) revert IncorrectEntryFee();\\r\\n        hasPaidEntryFee[msg.sender] = true;\\r\\n        emit EntryFeePaid(msg.sender);\\r\\n    }\\r\\n\\r\\n    // 1. \\ud3ec\\uc9c0\\uc158 \\uc624\\ud508 (\\ubca0\\ud305 \\uc2dc\\uc791)\\r\\n    // _price: \\ud604\\uc7ac \\uc2dc\\uc138 (USD \\uae30\\uc900\\ucc98\\ub7fc \\ud070 \\uc815\\uc218 \\uc0ac\\uc6a9)\\r\\n    // _leverage: \\ubc30\\uc728 (1 ~ 100)\\r\\n    // _isLong: \\uc0c1\\uc2b9 \\ubca0\\ud305 \\uc5ec\\ubd80\\r\\n    function openPosition(uint256 _price, uint256 _leverage, bool _isLong) external payable {\\r\\n        if (!hasPaidEntryFee[msg.sender] && msg.sender != owner) revert EntryFeeRequired(); // \\uc8fc\\uc778\\uc740 \\uba74\\uc81c\\r\\n        if (msg.value < 0.00001 ether || msg.value > 0.001 ether) revert InvalidPrice();\\r\\n        if (_leverage < 1 || _leverage > 100) revert(\\\"Invalid leverage\\\");\\r\\n        if (userPositions[msg.sender].isOpen) revert PositionAlreadyOpen();\\r\\n        if (_price == 0) revert InvalidPrice();\\r\\n\\r\\n        userPositions[msg.sender] = Position({\\r\\n            margin: msg.value,\\r\\n            entryPrice: _price,\\r\\n            leverage: _leverage,\\r\\n            isLong: _isLong,\\r\\n            timestamp: block.timestamp,\\r\\n            isOpen: true\\r\\n        });\\r\\n\\r\\n        emit PositionOpened(msg.sender, msg.value, _price);\\r\\n    }\\r\\n\\r\\n    // 2. \\ud3ec\\uc9c0\\uc158 \\uc885\\ub8cc (\\uc218\\uc775 \\ud655\\uc815)\\r\\n    // _currentPrice: \\ud604\\uc7ac \\uc2dc\\uc138\\r\\n    function closePosition(uint256 _currentPrice) external {\\r\\n        Position storage pos = userPositions[msg.sender];\\r\\n        if (!pos.isOpen) revert NoActivePosition();\\r\\n        if (_currentPrice == 0) revert InvalidPrice();\\r\\n\\r\\n        uint256 payout;\\r\\n        bool isProfit;\\r\\n        uint256 pnl;\\r\\n\\r\\n        // \\uc218\\uc775/\\uc190\\uc2e4 \\ucc28\\uc774 \\uacc4\\uc0b0 (\\uc0ac\\uc6a9\\uc790\\uac00 \\uc124\\uc815\\ud55c \\ub808\\ubc84\\ub9ac\\uc9c0 \\uc801\\uc6a9)\\r\\n        uint256 leverage = pos.leverage;\\r\\n        \\r\\n        bool isUp = _currentPrice >= pos.entryPrice;\\r\\n        bool priceMatchesPosition = (pos.isLong && isUp) || (!pos.isLong && !isUp);\\r\\n        uint256 priceDiff = isUp ? _currentPrice - pos.entryPrice : pos.entryPrice - _currentPrice;\\r\\n        \\r\\n        if (priceMatchesPosition) {\\r\\n            uint256 rawProfit = (pos.margin * leverage * priceDiff) / pos.entryPrice;\\r\\n            \\r\\n            isProfit = true;\\r\\n            // [\\uc218\\uc218\\ub8cc \\ucc28\\ub4f1 \\ubd80\\uacfc \\ub85c\\uc9c1]\\r\\n            // \\uae30\\ubcf8 30% \\uc2dc\\uc791, 100\\ubc30\\uc77c \\ub54c 50%\\uae4c\\uc9c0 \\ub808\\ubc84\\ub9ac\\uc9c0\\uc5d0 \\ube44\\ub840\\ud558\\uc5ec \\uc9d5\\uc218\\r\\n            uint256 feeRate = 30 + ((leverage - 1) * 20 / 99);\\r\\n            uint256 fee = (rawProfit * feeRate) / 100;\\r\\n            \\r\\n            pnl = rawProfit - fee;\\r\\n            payout = pos.margin + pnl;\\r\\n            \\r\\n            if (address(this).balance < payout) revert InsufficientContractLiquidity();\\r\\n        } else {\\r\\n            uint256 loss = (pos.margin * leverage * priceDiff) / pos.entryPrice;\\r\\n            \\r\\n            isProfit = false;\\r\\n            if (loss >= pos.margin) {\\r\\n                // \\uccad\\uc0b0 (Liquidation)\\r\\n                pnl = pos.margin;\\r\\n                payout = 0;\\r\\n            } else {\\r\\n                pnl = loss;\\r\\n                payout = pos.margin - loss;\\r\\n            }\\r\\n        }\\r\\n\\r\\n        pos.isOpen = false;\\r\\n        history.push(TradeRecord(msg.sender, pos.margin, pos.entryPrice, _currentPrice, leverage, pos.isLong, pnl, isProfit, block.timestamp));\\r\\n\\r\\n        // \\ucd5c\\uc885 \\uacc4\\uc0b0\\ub41c \\uae08\\uc561 \\uc1a1\\uae08\\r\\n        (bool success, ) = payable(msg.sender).call{value: payout}(\\\"\\\");\\r\\n        if (!success) revert TransferFailed();\\r\\n\\r\\n        emit PositionClosed(msg.sender, pnl, isProfit);\\r\\n    }\\r\\n\\r\\n    // 3. \\uac15\\uc81c \\uccad\\uc0b0 (Liquidation) - \\uc190\\uc2e4\\uc774 \\uc6d0\\uae08\\uc744 \\ucd08\\uacfc\\ud55c \\ud3ec\\uc9c0\\uc158\\uc744 \\uc2dc\\uc7a5\\uc5d0\\uc11c \\ud1f4\\ucd9c\\r\\n    function liquidatePosition(address _user, uint256 _currentPrice) external {\\r\\n        Position storage pos = userPositions[_user];\\r\\n        if (!pos.isOpen) revert NoActivePosition();\\r\\n\\r\\n        bool isUp = _currentPrice >= pos.entryPrice;\\r\\n        bool priceMatchesPosition = (pos.isLong && isUp) || (!pos.isLong && !isUp);\\r\\n        if (priceMatchesPosition) revert(\\\"Cannot liquidate profit position\\\");\\r\\n\\r\\n        uint256 priceDiff = isUp ? _currentPrice - pos.entryPrice : pos.entryPrice - _currentPrice;\\r\\n        uint256 loss = (pos.margin * pos.leverage * priceDiff) / pos.entryPrice;\\r\\n        \\r\\n        if (loss >= pos.margin) {\\r\\n            pos.isOpen = false;\\r\\n            history.push(TradeRecord(_user, pos.margin, pos.entryPrice, _currentPrice, pos.leverage, pos.isLong, pos.margin, false, block.timestamp));\\r\\n            emit PositionClosed(_user, pos.margin, false);\\r\\n            // \\uccad\\uc0b0\\ub41c \\uc6d0\\uae08\\uc740 \\uace0\\uc2a4\\ub780\\ud788 \\uac70\\ub798\\uc18c(\\ud480)\\uc5d0 \\ud68c\\uc218\\ub429\\ub2c8\\ub2e4.\\r\\n        } else {\\r\\n            revert(\\\"Position is not bankrupt yet\\\");\\r\\n        }\\r\\n    }\\r\\n\\r\\n    // \\uae08\\uace0 \\uc794\\uc561 \\ud68c\\uc218 (\\uad00\\ub9ac\\uc790\\uc6a9)\\r\\n    function withdrawTips() external onlyOwner {\\r\\n        (bool success, ) = payable(owner).call{value: address(this).balance}(\\\"\\\");\\r\\n        if (!success) revert TransferFailed();\\r\\n    }\\r\\n\\r\\n    function getHistory(uint256 limit) external view returns (TradeRecord[] memory) {\\r\\n        uint256 count = history.length > limit ? limit : history.length;\\r\\n        TradeRecord[] memory recent = new TradeRecord[](count);\\r\\n        for (uint256 i = 0; i < count; i++) {\\r\\n            recent[i] = history[history.length - 1 - i];\\r\\n        }\\r\\n        return recent;\\r\\n    }\\r\\n\\r\\n    function getContractBalance() external view returns (uint256) {\\r\\n        return address(this).balance;\\r\\n    }\\r\\n\\r\\n    receive() external payable {}\\r\\n}\\r\\n\",\"keccak256\":\"0xa3ebf72249b7f57c4cc71695ac74d1fec3da01b8105aeae0435c7f3b4d83c7c3\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x6080604052348015600f57600080fd5b50600080546001600160a01b031916331790556111bc806100316000396000f3fe6080604052600436106100c65760003560e01c80638da5cb5b1161007f578063b4c1461f11610059578063b4c1461f146100e5578063c8691b2a14610297578063f2157773146102c4578063f6d361cc1461030457600080fd5b80638da5cb5b146101cd578063a126d60114610205578063a7a38f0b1461022557600080fd5b80631558c966146100d25780633aaa74b2146100e7578063613cf420146100fc5780636f9fb98a146101885780637037ec6f146101a557806376f89965146101ad57600080fd5b366100cd57005b600080fd5b6100e56100e0366004610f72565b61031f565b005b3480156100f357600080fd5b506100e561050c565b34801561010857600080fd5b50610152610117366004610fcc565b60016020819052600091825260409091208054918101546002820154600383015460048401546005909401549293919260ff91821692911686565b60408051968752602087019590955293850192909252151560608401526080830152151560a082015260c0015b60405180910390f35b34801561019457600080fd5b50475b60405190815260200161017f565b6100e56105ae565b3480156101b957600080fd5b506100e56101c8366004610fee565b610617565b3480156101d957600080fd5b506000546101ed906001600160a01b031681565b6040516001600160a01b03909116815260200161017f565b34801561021157600080fd5b506100e5610220366004611018565b61094f565b34801561023157600080fd5b50610245610240366004611018565b610d51565b604080516001600160a01b03909a168a5260208a01989098529688019590955260608701939093526080860191909152151560a085015260c0840152151560e08301526101008201526101200161017f565b3480156102a357600080fd5b506102b76102b2366004611018565b610dbd565b60405161017f9190611031565b3480156102d057600080fd5b506102f46102df366004610fcc565b60026020526000908152604090205460ff1681565b604051901515815260200161017f565b34801561031057600080fd5b50610197662386f26fc1000081565b3360009081526002602052604090205460ff1615801561034a57506000546001600160a01b03163314155b1561036857604051630cf24cc960e41b815260040160405180910390fd5b6509184e72a000341080610382575066038d7ea4c6800034115b1561039f5760405162bfc92160e01b815260040160405180910390fd5b60018210806103ae5750606482115b156103f35760405162461bcd60e51b815260206004820152601060248201526f496e76616c6964206c6576657261676560801b60448201526064015b60405180910390fd5b3360009081526001602052604090206005015460ff161561042757604051631f19c11d60e01b815260040160405180910390fd5b826000036104475760405162bfc92160e01b815260040160405180910390fd5b6040805160c081018252348082526020808301878152838501878152861515606086019081524260808701908152600160a088018181523360008181528389528b902099518a5595519189019190915592516002880155905160038701805491151560ff199283161790559051600487015590516005909501805495151595909116949094179093558351918252810186905290917fc491b8e6940cb48fcf9cf813c35e2d45fad221af7d5f4ce18d77dc576e5bf220910160405180910390a2505050565b6000546001600160a01b0316331461053757604051635fc483c560e01b815260040160405180910390fd5b600080546040516001600160a01b039091169047908381818185875af1925050503d8060008114610584576040519150601f19603f3d011682016040523d82523d6000602084013e610589565b606091505b50509050806105ab576040516312171d8360e31b815260040160405180910390fd5b50565b662386f26fc1000034146105d557604051630440523d60e41b815260040160405180910390fd5b33600081815260026020526040808220805460ff19166001179055517f72648084b4c323d38fcd528bde348916de25a6642133ae1cb61b363f4cec8d7d9190a2565b6001600160a01b0382166000908152600160205260409020600581015460ff1661065457604051630cf2fcaf60e21b815260040160405180910390fd5b60018101546003820154908310159060009060ff1680156106725750815b8061068b5750600383015460ff1615801561068b575081155b905080156106db5760405162461bcd60e51b815260206004820181905260248201527f43616e6e6f74206c69717569646174652070726f66697420706f736974696f6e60448201526064016103ea565b6000826106f7578484600101546106f291906110f5565b610706565b600184015461070690866110f5565b9050600084600101548286600201548760000154610724919061110e565b61072e919061110e565b6107389190611125565b855490915081106108fe5760008560050160006101000a81548160ff0219169083151502179055506003604051806101200160405280896001600160a01b031681526020018760000154815260200187600101548152602001888152602001876002015481526020018760030160009054906101000a900460ff16151581526020018760000154815260200160001515815260200142815250908060018154018082558091505060019003906000526020600020906009020160009091909190915060008201518160000160006101000a8154816001600160a01b0302191690836001600160a01b031602179055506020820151816001015560408201518160020155606082015181600301556080820151816004015560a08201518160050160006101000a81548160ff02191690831515021790555060c0820151816006015560e08201518160070160006101000a81548160ff02191690831515021790555061010082015181600801555050866001600160a01b03167f83a684c3eea5e76fdb32cf861aa669cd4ad1e7cd3b0b311009146b6fdd89e83d866000015460006040516108f19291909182521515602082015260400190565b60405180910390a2610946565b60405162461bcd60e51b815260206004820152601c60248201527f506f736974696f6e206973206e6f742062616e6b72757074207965740000000060448201526064016103ea565b50505050505050565b336000908152600160205260409020600581015460ff1661098357604051630cf2fcaf60e21b815260040160405180910390fd5b816000036109a35760405162bfc92160e01b815260040160405180910390fd5b600281015460018201546003830154600092839283929087101590839060ff1680156109cc5750815b806109e55750600387015460ff161580156109e5575081155b9050600082610a03578888600101546109fe91906110f5565b610a12565b6001880154610a12908a6110f5565b90508115610adb576000886001015482868b60000154610a32919061110e565b610a3c919061110e565b610a469190611125565b60019750905060006063610a5a89886110f5565b610a6590601461110e565b610a6f9190611125565b610a7a90601e611147565b905060006064610a8a838561110e565b610a949190611125565b9050610aa081846110f5565b8b54909850610ab0908990611147565b995089471015610ad3576040516305836f6560e41b815260040160405180910390fd5b505050610b3b565b6000886001015482868b60000154610af3919061110e565b610afd919061110e565b610b079190611125565b8954600098509091508110610b23578854600098509550610b39565b809550808960000154610b3691906110f5565b97505b505b60008860050160006101000a81548160ff0219169083151502179055506003604051806101200160405280336001600160a01b031681526020018a6000015481526020018a6001015481526020018b81526020018681526020018a60030160009054906101000a900460ff1615158152602001878152602001881515815260200142815250908060018154018082558091505060019003906000526020600020906009020160009091909190915060008201518160000160006101000a8154816001600160a01b0302191690836001600160a01b031602179055506020820151816001015560408201518160020155606082015181600301556080820151816004015560a08201518160050160006101000a81548160ff02191690831515021790555060c0820151816006015560e08201518160070160006101000a81548160ff021916908315150217905550610100820151816008015550506000336001600160a01b03168860405160006040518083038185875af1925050503d8060008114610ce2576040519150601f19603f3d011682016040523d82523d6000602084013e610ce7565b606091505b5050905080610d09576040516312171d8360e31b815260040160405180910390fd5b60408051878152881515602082015233917f83a684c3eea5e76fdb32cf861aa669cd4ad1e7cd3b0b311009146b6fdd89e83d910160405180910390a250505050505050505050565b60038181548110610d6157600080fd5b60009182526020909120600990910201805460018201546002830154600384015460048501546005860154600687015460078801546008909801546001600160a01b039097169850949693959294919360ff9182169391169089565b606060008260038054905011610dd557600354610dd7565b825b905060008167ffffffffffffffff811115610df457610df461115a565b604051908082528060200260200182016040528015610e8157816020015b610e6e60405180610120016040528060006001600160a01b031681526020016000815260200160008152602001600081526020016000815260200160001515815260200160008152602001600015158152602001600081525090565b815260200190600190039081610e125790505b50905060005b82811015610f6a57600380548290610ea1906001906110f5565b610eab91906110f5565b81548110610ebb57610ebb611170565b60009182526020918290206040805161012081018252600990930290910180546001600160a01b031683526001810154938301939093526002830154908201526003820154606082015260048201546080820152600582015460ff908116151560a0830152600683015460c0830152600783015416151560e08201526008909101546101008201528251839083908110610f5757610f57611170565b6020908102919091010152600101610e87565b509392505050565b600080600060608486031215610f8757600080fd5b833592506020840135915060408401358015158114610fa557600080fd5b809150509250925092565b80356001600160a01b0381168114610fc757600080fd5b919050565b600060208284031215610fde57600080fd5b610fe782610fb0565b9392505050565b6000806040838503121561100157600080fd5b61100a83610fb0565b946020939093013593505050565b60006020828403121561102a57600080fd5b5035919050565b602080825282518282018190526000918401906040840190835b818110156110d457835160018060a01b0381511684526020810151602085015260408101516040850152606081015160608501526080810151608085015260a0810151151560a085015260c081015160c085015260e08101516110b260e086018215159052565b506101009081015190840152602093909301926101209092019160010161104b565b509095945050505050565b634e487b7160e01b600052601160045260246000fd5b81810381811115611108576111086110df565b92915050565b8082028115828204841417611108576111086110df565b60008261114257634e487b7160e01b600052601260045260246000fd5b500490565b80820180821115611108576111086110df565b634e487b7160e01b600052604160045260246000fd5b634e487b7160e01b600052603260045260246000fdfea26469706673582212200554e8383bc5e1248aeac7196eae685844280626486f9e717c830be3291af55764736f6c634300081e0033",
+  "deployedBytecode": "0x6080604052600436106100c65760003560e01c80638da5cb5b1161007f578063b4c1461f11610059578063b4c1461f146100e5578063c8691b2a14610297578063f2157773146102c4578063f6d361cc1461030457600080fd5b80638da5cb5b146101cd578063a126d60114610205578063a7a38f0b1461022557600080fd5b80631558c966146100d25780633aaa74b2146100e7578063613cf420146100fc5780636f9fb98a146101885780637037ec6f146101a557806376f89965146101ad57600080fd5b366100cd57005b600080fd5b6100e56100e0366004610f72565b61031f565b005b3480156100f357600080fd5b506100e561050c565b34801561010857600080fd5b50610152610117366004610fcc565b60016020819052600091825260409091208054918101546002820154600383015460048401546005909401549293919260ff91821692911686565b60408051968752602087019590955293850192909252151560608401526080830152151560a082015260c0015b60405180910390f35b34801561019457600080fd5b50475b60405190815260200161017f565b6100e56105ae565b3480156101b957600080fd5b506100e56101c8366004610fee565b610617565b3480156101d957600080fd5b506000546101ed906001600160a01b031681565b6040516001600160a01b03909116815260200161017f565b34801561021157600080fd5b506100e5610220366004611018565b61094f565b34801561023157600080fd5b50610245610240366004611018565b610d51565b604080516001600160a01b03909a168a5260208a01989098529688019590955260608701939093526080860191909152151560a085015260c0840152151560e08301526101008201526101200161017f565b3480156102a357600080fd5b506102b76102b2366004611018565b610dbd565b60405161017f9190611031565b3480156102d057600080fd5b506102f46102df366004610fcc565b60026020526000908152604090205460ff1681565b604051901515815260200161017f565b34801561031057600080fd5b50610197662386f26fc1000081565b3360009081526002602052604090205460ff1615801561034a57506000546001600160a01b03163314155b1561036857604051630cf24cc960e41b815260040160405180910390fd5b6509184e72a000341080610382575066038d7ea4c6800034115b1561039f5760405162bfc92160e01b815260040160405180910390fd5b60018210806103ae5750606482115b156103f35760405162461bcd60e51b815260206004820152601060248201526f496e76616c6964206c6576657261676560801b60448201526064015b60405180910390fd5b3360009081526001602052604090206005015460ff161561042757604051631f19c11d60e01b815260040160405180910390fd5b826000036104475760405162bfc92160e01b815260040160405180910390fd5b6040805160c081018252348082526020808301878152838501878152861515606086019081524260808701908152600160a088018181523360008181528389528b902099518a5595519189019190915592516002880155905160038701805491151560ff199283161790559051600487015590516005909501805495151595909116949094179093558351918252810186905290917fc491b8e6940cb48fcf9cf813c35e2d45fad221af7d5f4ce18d77dc576e5bf220910160405180910390a2505050565b6000546001600160a01b0316331461053757604051635fc483c560e01b815260040160405180910390fd5b600080546040516001600160a01b039091169047908381818185875af1925050503d8060008114610584576040519150601f19603f3d011682016040523d82523d6000602084013e610589565b606091505b50509050806105ab576040516312171d8360e31b815260040160405180910390fd5b50565b662386f26fc1000034146105d557604051630440523d60e41b815260040160405180910390fd5b33600081815260026020526040808220805460ff19166001179055517f72648084b4c323d38fcd528bde348916de25a6642133ae1cb61b363f4cec8d7d9190a2565b6001600160a01b0382166000908152600160205260409020600581015460ff1661065457604051630cf2fcaf60e21b815260040160405180910390fd5b60018101546003820154908310159060009060ff1680156106725750815b8061068b5750600383015460ff1615801561068b575081155b905080156106db5760405162461bcd60e51b815260206004820181905260248201527f43616e6e6f74206c69717569646174652070726f66697420706f736974696f6e60448201526064016103ea565b6000826106f7578484600101546106f291906110f5565b610706565b600184015461070690866110f5565b9050600084600101548286600201548760000154610724919061110e565b61072e919061110e565b6107389190611125565b855490915081106108fe5760008560050160006101000a81548160ff0219169083151502179055506003604051806101200160405280896001600160a01b031681526020018760000154815260200187600101548152602001888152602001876002015481526020018760030160009054906101000a900460ff16151581526020018760000154815260200160001515815260200142815250908060018154018082558091505060019003906000526020600020906009020160009091909190915060008201518160000160006101000a8154816001600160a01b0302191690836001600160a01b031602179055506020820151816001015560408201518160020155606082015181600301556080820151816004015560a08201518160050160006101000a81548160ff02191690831515021790555060c0820151816006015560e08201518160070160006101000a81548160ff02191690831515021790555061010082015181600801555050866001600160a01b03167f83a684c3eea5e76fdb32cf861aa669cd4ad1e7cd3b0b311009146b6fdd89e83d866000015460006040516108f19291909182521515602082015260400190565b60405180910390a2610946565b60405162461bcd60e51b815260206004820152601c60248201527f506f736974696f6e206973206e6f742062616e6b72757074207965740000000060448201526064016103ea565b50505050505050565b336000908152600160205260409020600581015460ff1661098357604051630cf2fcaf60e21b815260040160405180910390fd5b816000036109a35760405162bfc92160e01b815260040160405180910390fd5b600281015460018201546003830154600092839283929087101590839060ff1680156109cc5750815b806109e55750600387015460ff161580156109e5575081155b9050600082610a03578888600101546109fe91906110f5565b610a12565b6001880154610a12908a6110f5565b90508115610adb576000886001015482868b60000154610a32919061110e565b610a3c919061110e565b610a469190611125565b60019750905060006063610a5a89886110f5565b610a6590601461110e565b610a6f9190611125565b610a7a90601e611147565b905060006064610a8a838561110e565b610a949190611125565b9050610aa081846110f5565b8b54909850610ab0908990611147565b995089471015610ad3576040516305836f6560e41b815260040160405180910390fd5b505050610b3b565b6000886001015482868b60000154610af3919061110e565b610afd919061110e565b610b079190611125565b8954600098509091508110610b23578854600098509550610b39565b809550808960000154610b3691906110f5565b97505b505b60008860050160006101000a81548160ff0219169083151502179055506003604051806101200160405280336001600160a01b031681526020018a6000015481526020018a6001015481526020018b81526020018681526020018a60030160009054906101000a900460ff1615158152602001878152602001881515815260200142815250908060018154018082558091505060019003906000526020600020906009020160009091909190915060008201518160000160006101000a8154816001600160a01b0302191690836001600160a01b031602179055506020820151816001015560408201518160020155606082015181600301556080820151816004015560a08201518160050160006101000a81548160ff02191690831515021790555060c0820151816006015560e08201518160070160006101000a81548160ff021916908315150217905550610100820151816008015550506000336001600160a01b03168860405160006040518083038185875af1925050503d8060008114610ce2576040519150601f19603f3d011682016040523d82523d6000602084013e610ce7565b606091505b5050905080610d09576040516312171d8360e31b815260040160405180910390fd5b60408051878152881515602082015233917f83a684c3eea5e76fdb32cf861aa669cd4ad1e7cd3b0b311009146b6fdd89e83d910160405180910390a250505050505050505050565b60038181548110610d6157600080fd5b60009182526020909120600990910201805460018201546002830154600384015460048501546005860154600687015460078801546008909801546001600160a01b039097169850949693959294919360ff9182169391169089565b606060008260038054905011610dd557600354610dd7565b825b905060008167ffffffffffffffff811115610df457610df461115a565b604051908082528060200260200182016040528015610e8157816020015b610e6e60405180610120016040528060006001600160a01b031681526020016000815260200160008152602001600081526020016000815260200160001515815260200160008152602001600015158152602001600081525090565b815260200190600190039081610e125790505b50905060005b82811015610f6a57600380548290610ea1906001906110f5565b610eab91906110f5565b81548110610ebb57610ebb611170565b60009182526020918290206040805161012081018252600990930290910180546001600160a01b031683526001810154938301939093526002830154908201526003820154606082015260048201546080820152600582015460ff908116151560a0830152600683015460c0830152600783015416151560e08201526008909101546101008201528251839083908110610f5757610f57611170565b6020908102919091010152600101610e87565b509392505050565b600080600060608486031215610f8757600080fd5b833592506020840135915060408401358015158114610fa557600080fd5b809150509250925092565b80356001600160a01b0381168114610fc757600080fd5b919050565b600060208284031215610fde57600080fd5b610fe782610fb0565b9392505050565b6000806040838503121561100157600080fd5b61100a83610fb0565b946020939093013593505050565b60006020828403121561102a57600080fd5b5035919050565b602080825282518282018190526000918401906040840190835b818110156110d457835160018060a01b0381511684526020810151602085015260408101516040850152606081015160608501526080810151608085015260a0810151151560a085015260c081015160c085015260e08101516110b260e086018215159052565b506101009081015190840152602093909301926101209092019160010161104b565b509095945050505050565b634e487b7160e01b600052601160045260246000fd5b81810381811115611108576111086110df565b92915050565b8082028115828204841417611108576111086110df565b60008261114257634e487b7160e01b600052601260045260246000fd5b500490565b80820180821115611108576111086110df565b634e487b7160e01b600052604160045260246000fd5b634e487b7160e01b600052603260045260246000fdfea26469706673582212200554e8383bc5e1248aeac7196eae685844280626486f9e717c830be3291af55764736f6c634300081e0033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 3,
+        "contract": "contracts/TipJar.sol:TipJar",
+        "label": "owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 40,
+        "contract": "contracts/TipJar.sol:TipJar",
+        "label": "userPositions",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_address,t_struct(Position)16_storage)"
+      },
+      {
+        "astId": 44,
+        "contract": "contracts/TipJar.sol:TipJar",
+        "label": "hasPaidEntryFee",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 51,
+        "contract": "contracts/TipJar.sol:TipJar",
+        "label": "history",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_array(t_struct(TradeRecord)35_storage)dyn_storage"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_struct(TradeRecord)35_storage)dyn_storage": {
+        "base": "t_struct(TradeRecord)35_storage",
+        "encoding": "dynamic_array",
+        "label": "struct TipJar.TradeRecord[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_mapping(t_address,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_mapping(t_address,t_struct(Position)16_storage)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => struct TipJar.Position)",
+        "numberOfBytes": "32",
+        "value": "t_struct(Position)16_storage"
+      },
+      "t_struct(Position)16_storage": {
+        "encoding": "inplace",
+        "label": "struct TipJar.Position",
+        "members": [
+          {
+            "astId": 5,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "margin",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 7,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "entryPrice",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 9,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "leverage",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 11,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "isLong",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_bool"
+          },
+          {
+            "astId": 13,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "timestamp",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 15,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "isOpen",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_bool"
+          }
+        ],
+        "numberOfBytes": "192"
+      },
+      "t_struct(TradeRecord)35_storage": {
+        "encoding": "inplace",
+        "label": "struct TipJar.TradeRecord",
+        "members": [
+          {
+            "astId": 18,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "user",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_address"
+          },
+          {
+            "astId": 20,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "margin",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 22,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "entryPrice",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 24,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "exitPrice",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 26,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "leverage",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 28,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "isLong",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_bool"
+          },
+          {
+            "astId": 30,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "pnl",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 32,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "isProfit",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_bool"
+          },
+          {
+            "astId": 34,
+            "contract": "contracts/TipJar.sol:TipJar",
+            "label": "timestamp",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_uint256"
+          }
+        ],
+        "numberOfBytes": "288"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
